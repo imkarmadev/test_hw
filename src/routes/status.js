@@ -1,6 +1,8 @@
-const express = require('express');
-const router = express.Router();
+const router = require('express').Router();
+const auth = require('../middleware/auth');
 
-// Status route will be implemented in a subsequent task
+router.get('/status', auth, (req, res) => {
+  res.json({ status: 'ok' });
+});
 
 module.exports = router;

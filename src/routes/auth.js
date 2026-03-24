@@ -20,7 +20,7 @@ router.post('/signup', (req, res) => {
   const hashedPassword = bcrypt.hashSync(password, 10);
   const user = createUser(username, hashedPassword);
 
-  const token = jwt.sign({ id: user.id, username: user.username }, jwtSecret, { expiresIn: '24h' });
+  const token = jwt.sign({ id: user.id, username: user.username, role: user.role }, jwtSecret, { expiresIn: '24h' });
 
   return res.status(201).json({ token });
 });
@@ -41,7 +41,7 @@ router.post('/login', (req, res) => {
     return res.status(401).json({ error: 'Invalid credentials' });
   }
 
-  const token = jwt.sign({ id: user.id, username: user.username }, jwtSecret, { expiresIn: '24h' });
+  const token = jwt.sign({ id: user.id, username: user.username, role: user.role }, jwtSecret, { expiresIn: '24h' });
 
   return res.status(200).json({ token });
 });

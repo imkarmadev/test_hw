@@ -1,18 +1,19 @@
-const users = [];
-let nextId = 1;
+const getDb = require('../db');
 
 function findByUsername(username) {
-  return users.find((user) => user.username === username);
+  const db = getDb();
+  return db.prepare('SELECT * FROM users WHERE username = ?').get(username);
 }
 
 function findById(id) {
-  return users.find((user) => user.id === id);
+  const db = getDb();
+  return db.prepare('SELECT * FROM users WHERE id = ?').get(id);
 }
 
 function createUser(username, hashedPassword, role = 'USER') {
-  const user = { id: nextId++, username, password: hashedPassword, role };
-  users.push(user);
-  return user;
+  const db = getDb();
+  const info = db.prepare('INSERT INTO users (username, password, role) VALUES (?, ?, ?)').run(username, hashedPassword, role);
+  return db.prepare('SELECT * FROM users WHERE id = ?').get(info.lastInsertRowid);
 }
 
 module.exports = { findByUsername, findById, createUser };

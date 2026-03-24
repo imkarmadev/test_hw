@@ -1,5 +1,6 @@
 const express = require('express');
 const config = require('./config');
+require('./db')();
 const authRouter = require('./routes/auth');
 const statusRouter = require('./routes/status');
 const profileRouter = require('./routes/profiles');

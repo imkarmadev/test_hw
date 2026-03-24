@@ -5,10 +5,14 @@ function findByUsername(username) {
   return users.find((user) => user.username === username);
 }
 
-function createUser(username, hashedPassword) {
-  const user = { id: nextId++, username, password: hashedPassword };
+function findById(id) {
+  return users.find((user) => user.id === id);
+}
+
+function createUser(username, hashedPassword, role = 'USER') {
+  const user = { id: nextId++, username, password: hashedPassword, role };
   users.push(user);
   return user;
 }
 
-module.exports = { findByUsername, createUser };
+module.exports = { findByUsername, findById, createUser };

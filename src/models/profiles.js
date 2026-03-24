@@ -4,6 +4,7 @@ const camelToSnake = {
   userId: 'user_id',
   firstName: 'first_name',
   lastName: 'last_name',
+  bio: 'bio',
   avatarUrl: 'avatar_url',
   createdAt: 'created_at',
   updatedAt: 'updated_at',

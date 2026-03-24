@@ -3,9 +3,9 @@ const config = require('./config');
 
 let db;
 
-function getDb() {
+function getDb(dbPath) {
   if (!db) {
-    db = new Database(config.dbPath);
+    db = new Database(dbPath || config.dbPath);
     db.pragma('journal_mode = WAL');
     db.pragma('foreign_keys = ON');
 
@@ -33,4 +33,12 @@ function getDb() {
   return db;
 }
 
+function closeDb() {
+  if (db) {
+    db.close();
+    db = undefined;
+  }
+}
+
+getDb.closeDb = closeDb;
 module.exports = getDb;
